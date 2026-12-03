@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- EDIT: your name, shown in the browser tab and in Google results -->
+  <title>Your Name</title>
+  <meta name="description" content="PhD Candidate at the University of Amsterdam and Tinbergen Institute. Research on Innovation, Trade and Firm dynamics.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #857251;      /* warm brown used for the name and links */
+      --accent-dark: #5f5039;
+      --text: #212121;
+      --muted: #6b6b6b;
+      --rule: #e2e2e2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Open Sans", sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.65;
+      font-size: 16px;
+    }
+    a { color: var(--accent-dark); }
+    a:hover { color: var(--accent); }
+
+    /* ---------- Top bar (small name, turns white when you scroll) ---------- */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: 56px;
+      display: flex; align-items: center;
+      padding: 0 24px;
+      z-index: 10;
+      transition: background .25s, box-shadow .25s;
+    }
+    .topbar a {
+      font-family: "Roboto", sans-serif;
+      font-weight: 500;
+      font-size: 17px;
+      letter-spacing: .06em;
+      text-decoration: none;
+      color: #2b2b2b;
+    }
+    .topbar.scrolled {
+      background: #fff;
+      box-shadow: 0 1px 0 var(--rule);
+    }
+    .topbar.scrolled a { color: var(--accent); }
+
+    /* ---------- Banner ----------
+       This is a soft watercolour-style background made in CSS.
+       To use your own picture instead, put banner.jpg in your repository
+       and replace the "background" line below with:
+         background: url("banner.jpg") center / cover no-repeat;           */
+    .banner {
+      height: 245px;
+      background:
+        radial-gradient(ellipse 22% 38% at 12% 30%, rgba(233,170,160,.45), transparent 70%),
+        radial-gradient(ellipse 18% 30% at 30% 70%, rgba(120,180,150,.40), transparent 70%),
+        radial-gradient(ellipse 26% 34% at 52% 35%, rgba(240,205,120,.45), transparent 70%),
+        radial-gradient(ellipse 20% 40% at 70% 65%, rgba(130,160,215,.45), transparent 70%),
+        radial-gradient(ellipse 24% 36% at 88% 30%, rgba(200,170,220,.40), transparent 70%),
+        radial-gradient(ellipse 15% 25% at 95% 85%, rgba(233,170,160,.35), transparent 70%),
+        radial-gradient(ellipse 12% 22% at 40% 15%, rgba(130,160,215,.30), transparent 70%),
+        radial-gradient(ellipse 14% 26% at 62% 85%, rgba(120,180,150,.30), transparent 70%),
+        radial-gradient(ellipse 10% 20% at 5% 80%, rgba(240,205,120,.35), transparent 70%),
+        linear-gradient(180deg, #f6f1e7, #f1ece2);
+    }
+
+    /* ---------- Name block ---------- */
+    .intro-head {
+      text-align: center;
+      padding: 34px 20px 0;
+    }
+    .intro-head h1 {
+      font-family: "Roboto", sans-serif;
+      font-weight: 700;
+      font-size: clamp(30px, 5vw, 40px);
+      color: var(--accent);
+      margin: 0 0 18px;
+      letter-spacing: .01em;
+    }
+    .contact {
+      font-size: 14px;
+      margin: 0;
+    }
+    .contact .sep { margin: 0 8px; font-weight: 700; }
+    .contact a { color: var(--text); }
+
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    hr.rule {
+      border: 0; border-top: 1px solid var(--rule);
+      margin: 40px 0;
+    }
+
+    /* ---------- Photo + welcome text ---------- */
+    .about {
+      display: flex;
+      gap: 26px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .photo {
+      flex: 0 0 165px;
+      width: 165px;
+      height: 340px;
+      object-fit: cover;
+      display: block;
+      background: #f1ece2;
+    }
+    .photo-placeholder {
+      flex: 0 0 165px;
+      width: 165px; height: 340px;
+      display: none;
+      align-items: center; justify-content: center;
+      text-align: center;
+      background: #f1ece2;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 12px;
+      border: 1px dashed #cbbfa8;
+    }
+    .about-text { max-width: 400px; }
+    .about-text h2 {
+      font-size: 17px; font-weight: 700;
+      margin: 0 0 12px;
+    }
+    .about-text p {
+      text-align: justify;
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    /* ---------- Research list ---------- */
+    .section-label {
+      font-size: 14px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin: 0 0 22px;
+    }
+    .papers { max-width: 640px; margin: 0 auto; }
+    .paper {
+      border-bottom: 1px solid #bdbdbd;
+      padding: 0 0 14px;
+      margin-bottom: 28px;
+    }
+    .paper-title {
+      font-size: 16px;
+      line-height: 1.45;
+      margin: 0 0 6px;
+      font-weight: 600;
+      color: #22335a;
+    }
+    .paper-title a { color: inherit; }
+    .paper-meta {
+      font-size: 14px;
+      color: #333;
+      margin: 0;
+    }
+    details.abstract { margin-top: 8px; }
+    details.abstract summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--accent-dark);
+      display: inline-flex; align-items: center; gap: 6px;
+      user-select: none;
+    }
+    details.abstract summary::-webkit-details-marker { display: none; }
+    details.abstract summary::before {
+      content: "+";
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 14px; height: 14px;
+      border: 1px solid currentColor;
+      font-size: 11px; line-height: 1;
+    }
+    details.abstract[open] summary::before { content: "\2212"; }
+    details.abstract p {
+      font-size: 14px;
+      text-align: justify;
+      margin: 10px 0 4px;
+      color: #333;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 30px 0 40px;
+    }
+
+    @media (max-width: 640px) {
+      .about { flex-direction: column; align-items: center; }
+      .photo, .photo-placeholder { width: 200px; height: 260px; flex-basis: auto; }
+      .about-text p { text-align: left; }
+      .banner { height: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Small name in the top-left corner -->
+  <header class="topbar" id="topbar">
+    <a href="#">Your Name</a> <!-- EDIT -->
+  </header>
+
+  <div class="banner" role="presentation"></div>
+
+  <!-- Big name + contact line -->
+  <section class="intro-head">
+    <h1>Your Name</h1> <!-- EDIT -->
+    <p class="contact">
+      your.email (at) uva.nl <!-- EDIT: written with (at) so bots can't harvest it -->
+      <span class="sep">|</span>
+      <a href="cv.pdf">CV</a> <!-- EDIT: upload cv.pdf to the repository, or delete this line and the | above -->
+    </p>
+  </section>
+
+  <main class="wrap">
+    <hr class="rule">
+
+    <!-- Photo + welcome text -->
+    <section class="about">
+      <!-- Your photo: upload a file called photo.jpg to the repository -->
+      <img class="photo" src="photo.jpg" alt="Portrait of Your Name"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="photo-placeholder"><span>Upload <b>photo.jpg</b> to your repository and it appears here</span></div>
+
+      <div class="about-text">
+        <h2>Hello!</h2>
+        <p>I am a 3rd year PhD Candidate at the University of Amsterdam and Tinbergen Institute.</p>
+        <p>My research sits at the intersection of <b>Innovation</b>, <b>Trade</b> and <b>Firm dynamics</b>.</p>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- Research -->
+    <section class="papers">
+      <h2 class="section-label">Work in Progress</h2>
+
+      <article class="paper">
+        <h3 class="paper-title">Jumping the Tariff Wall: How Trade Policy Reshapes Firm Innovation and Expansion</h3>
+        <!-- EDIT: add co-authors here if you have any, e.g. "with Jane Doe", or delete this line -->
+        <p class="paper-meta">Draft coming soon</p>
+
+        <!-- EDIT: paste your abstract below, or delete everything from <details> to </details> -->
+        <details class="abstract">
+          <summary>Abstract</summary>
+          <p>Your abstract goes here.</p>
+        </details>
+      </article>
+    </section>
+  </main>
+
+  <footer>&copy; <span id="yr"></span> Your Name</footer> <!-- EDIT -->
+
+  <script>
+    // Top bar turns white once you scroll past the banner
+    var bar = document.getElementById('topbar');
+    function onScroll() { bar.classList.toggle('scrolled', window.scrollY > 180); }
+    window.addEventListener('scroll', onScroll); onScroll();
+    document.getElementById('yr').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
